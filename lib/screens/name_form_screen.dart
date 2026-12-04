@@ -29,13 +29,27 @@ class _NameFormScreenState extends State<NameFormScreen> {
 
   /// Returns null when the name is fine, or the message to show under the
   /// field. The Form calls it with the field's text when it validates.
+  @override
+void dispose() {
+  _nameController.dispose();
+  super.dispose();
+}
   String? _validateName(String? value) {
     // TODO 4: Trim `value` (it may be null: use `?.` and `?? ''`). Return
     // 'Please enter your name.' if the trimmed name is empty, and
     // 'A name needs at least 2 letters.' if it is shorter than 2 characters.
     // Otherwise return null: the name is fine.
-    return null;
+   
+  final name = value?.trim() ?? '';
+  if (name.isEmpty) {
+    return 'Please enter your name.';
   }
+  if (name.length < 2) {
+    return 'A name needs at least 2 letters.';
+  }
+  return null;
+}
+  
 
   /// Runs when the user taps Continue, or the keyboard's done key.
   void _submit() {
@@ -43,6 +57,9 @@ class _NameFormScreenState extends State<NameFormScreen> {
     // runs every field's validator and returns true when all of them returned
     // null. If it does, call `widget.onSubmit` with the trimmed text of
     // `_nameController`.
+    if (_formKey.currentState!.validate()) {
+  widget.onSubmit(_nameController.text.trim());
+}
   }
 
   @override
